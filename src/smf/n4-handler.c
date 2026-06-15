@@ -1254,15 +1254,15 @@ void smf_epc_n4_handle_session_modification_response(
     ogs_assert(rsp);
 
     ogs_debug("Session Modification Response [epc]");
-
+    flags = xact->modify_flags;
+    ogs_assert(flags);
     if (flags & OGS_PFCP_MODIFY_SESSION) {
         /* If smf_epc_pfcp_send_pdr_modification_request() is called */
     } else {
         /* If smf_epc_pfcp_send_bearer_modification_request() is called */
         bearer = smf_bearer_find_by_id(OGS_POINTER_TO_UINT(xact->data));
     }
-    flags = xact->modify_flags;
-    ogs_assert(flags);
+
 
     /* OGS_PFCP_MODIFY_URR: Modification Response was originally triggered by
        PFCP Session Report Request, xact->assoc_xact is not a gtp_xact. No
